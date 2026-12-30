@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the paper if you use this code."
+title: "Commit-or-Defer Digital Twin for Early 30-Day Readmission Triage in Type 2 Diabetes"
+type: software
+license: MIT
+repository-code: "https://github.com/hirakmaa/commit-or-defer-readmission-twin"
+authors:
+  - {family-names: Feleke, given-names: "Wasihun Ageru", orcid: "https://orcid.org/0009-0005-7525-2805"}
+  - {family-names: Haile, given-names: "Yeabsira Dereje"}
+  - {family-names: Bloch, given-names: Tarannum, orcid: "https://orcid.org/0000-0001-7045-5754"}
+  - {family-names: Mazumdar, given-names: Hirak, orcid: "https://orcid.org/0000-0001-6469-1515"}
+  - {family-names: Singh, given-names: "Sunil Kumar", orcid: "https://orcid.org/0000-0001-5262-6636"}
