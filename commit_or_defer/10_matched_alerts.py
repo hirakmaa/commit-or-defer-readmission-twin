@@ -1,4 +1,4 @@
-"""Readmitted patients found per 1,000 discharges at matched alert volume (Table 7, except LACE, see 08)."""
+"""Readmitted patients found per 1,000 discharges at matched alert volume (Table 9, except LACE, see 08)."""
 
 import re
 from common import *

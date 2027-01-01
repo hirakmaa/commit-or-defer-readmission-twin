@@ -1,14 +1,14 @@
-# Commit-or-Defer Digital Twin for Early 30-Day Readmission Triage in Type 2 Diabetes
+# Staged Commit-or-Defer Framework for Early 30-Day Readmission Triage in Type 2 Diabetes
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Code, results and figures for:
 
-> W. A. Feleke, Y. D. Haile, T. Bloch, H. Mazumdar, and S. K. Singh, "A Commit-or-Defer Digital Twin for Early 30-Day Readmission Triage in Type 2 Diabetes," manuscript prepared for *IEEE Access*, 2026.
+> W. A. Feleke, Y. D. Haile, T. Bloch, H. Mazumdar, and S. K. Singh, "A Staged Commit-or-Defer Framework for Early 30-Day Readmission Triage in Type 2 Diabetes," manuscript prepared for *IEEE Access*, 2027.
 
-Models that predict readmission are most accurate at discharge, when little time is left to act. This digital twin decides, for each patient, whether to alert early, clear early, or wait for discharge information.
+Models that predict readmission are most accurate at discharge, when little time is left to act. This framework decides, for each patient, whether to alert early, clear early, or wait for discharge information.
 
-- **Forward projection.** During the stay, the twin forecasts where the patient will be discharged and averages the discharge-time risk over those destinations.
+- **Forward projection.** During the stay, the framework forecasts where the patient will be discharged and averages the discharge-time risk over those destinations.
 - **Bounded cost.** Conformal risk control limits the recall lost by clearing patients early, and also limits extra alerts.
 - **Group-wise calibration.** The limits can be set within age or race groups.
 - **Patient memory.** Earlier stays of the same patient are carried into the patient state.
@@ -27,13 +27,21 @@ Means over 20 repeated splits of 69,970 index admissions, with follow-up capacit
 | Same-stage risk | 2% | 41.0% | 50.0% | 31.7% |
 | **Forward projection** | 2% | **45.1%** | 49.8% | 31.8% |
 
+The limit holds on average. At 5%, the recall lost with forward projection was above the limit in 3 of the 20 splits.
+
+Further checks (`k_summary.txt` in `commit_or_defer/results/`):
+
+- The gain of projection comes from the destination forecast for the individual patient. With the same destination mix for everyone, 49.3% are decided early.
+- Without the fields that are totals for the whole stay, 51.6% are decided early with projection and 47.1% with the same-stage risk.
+- On second stays, and on first stays cut to the same 16,344 patients, the gain of projection is about 3 points and not significant.
+
 The results are retrospective and have not been validated on a second dataset. This code is for research and not for clinical use.
 
 ## Run it
 
 1. Download *Diabetes 130-US Hospitals for Years 1999-2008* from the UCI Machine Learning Repository ([10.24432/C5230J](https://doi.org/10.24432/C5230J)) and place `diabetic_data.csv` (101,766 rows) in this folder.
 2. Install the packages: `pip install -r requirements.txt`
-3. Run every experiment, which takes about 10 minutes on 4 cores:
+3. Run every experiment, which takes about 40 minutes on 4 cores:
 
    ```bash
    JOBS=2 bash commit_or_defer/run_all.sh

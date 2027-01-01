@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the paper if you use this code."
-title: "Commit-or-Defer Digital Twin for Early 30-Day Readmission Triage in Type 2 Diabetes"
+title: "Staged Commit-or-Defer Framework for Early 30-Day Readmission Triage in Type 2 Diabetes"
 type: software
 license: MIT
 repository-code: "https://github.com/hirakmaa/commit-or-defer-readmission-twin"

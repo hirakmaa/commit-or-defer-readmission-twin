@@ -20,4 +20,9 @@ python $D/07_groupwise_calibration.py
 python $D/08_lace_baseline.py
 python $D/10_matched_alerts.py
 python $D/11_lace_code_check.py
-python $D/09_figures.py projection policy ladder calib bench stages shift
+# additional checks (Tables 6 and 7): first stays, second stays, first stays cut to the size of the second
+for m in "" second small; do
+  seq 1 20 | xargs -P "$JOBS" -I{} python $D/12_additional_checks.py seed{} $m
+done
+python $D/13_additional_summary.py > $D/results/k_summary.txt
+python $D/09_figures.py
